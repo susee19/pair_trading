@@ -4,13 +4,13 @@
   "last_verdict": {
     "veto": true,
     "catalyst_type": "REVIEW",
-    "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+    "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. (Note: latest exchange bar is >15m old / market closed.)",
     "is_fallback": true,
-    "latency_ms": 0.073208,
+    "latency_ms": 0.240013,
     "decision_status": "REVIEW",
-    "decision_source": "DATA_QUALITY",
+    "decision_source": "DETERMINISTIC",
     "review_required": true,
-    "matched_rule": "STALE_MARKET_DATA",
+    "matched_rule": "AMBIGUOUS_OR_UNCLASSIFIED_HEADLINE",
     "raw_model_output": null
   },
   "seen_headlines": [
@@ -57,7 +57,23 @@
     "[SUNPHARMA.NS] Sun Pharma completes Organon acquisition and delists it from the NYSE - MLQ.ai",
     "[SUNPHARMA.NS] Sun Pharmaceutical Industries Limited (SUNPHARMA) Completes Organon Acquisition - TradingView",
     "[NVDA] Prediction: Nvidia Stock Will Be Worth This Much by the End of 2027 - The Globe and Mail",
-    "[ICICIBANK.NS] Here’s How Much You Would Have Made Owning ICICI Bank Stock In The Last 10 Years - Benzinga"
+    "[ICICIBANK.NS] Here’s How Much You Would Have Made Owning ICICI Bank Stock In The Last 10 Years - Benzinga",
+    "[PEP] Better Dividend Stock for Retirees: PepsiCo vs. Chevron - TIKR.com",
+    "[KO] Coca-Cola Stock Hit an All-Time High in November. Is It Too Late to Buy? - The Motley Fool",
+    "[PEP] PepsiCo weighs CEO succession and strategic overhaul as stock, US sales lag - WSJ - Investing.com",
+    "[INFY.NS] Infosys Limited (INFY) Stock Forecasts - Yahoo! Finance Canada",
+    "[TCS.NS] Tecsys (TSX:TCS) Stock Fair Value Rises After Analysts Lift Targets On Strong Outlook - Yahoo Finance",
+    "[AMD] AMD Is Down 19% in a Month as NVIDIA’s Turmoil Hits AI Chip Stocks. What Will It Take to Get AMD Stock Back to $500? - Yahoo Finance",
+    "[AMD] Forget Microsoft: AMD Has More to Lose if OpenAI Is “the WeWork of AI” - TIKR.com",
+    "[AMD] Prediction: This Artificial Intelligence (AI) Stock Will Beat Nvidia and AMD in 2027 - The Motley Fool",
+    "[NVDA] Could Nvidia Stock Fall Below $100 Before the End of 2026? - Yahoo Finance",
+    "[NVDA] New CNN reporting: Senator pushes for stock trading ban weeks after buying Nvidia stock - CNN",
+    "[NVDA] Nvidia Makes Changes To Block China's Access To Its AI Chips - Investor's Business Daily",
+    "[NVDA] Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens - CNBC",
+    "[HDFCBANK.NS] Macquarie target does not imply much upside for HDFC Bank shares but there lies an opportunity - CNBC TV18 - LinkedIn",
+    "[SUNPHARMA.NS] Sun Pharma Completes Acquisition of Organon & Co. - Nasdaq",
+    "[NVDA] NVIDIA Issues Additional Stock Grants to Retain Talent After Share Price Plunge - 조선일보",
+    "[NVDA] SpaceX, Anthropic, or Nvidia: Which Is the Best Artificial Intelligence (AI) Stock to Buy for 2027? - The Motley Fool"
   ],
   "trace_history": [
     {
@@ -398,6 +414,234 @@
         "decision_source": "DATA_QUALITY",
         "review_required": true,
         "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797110468",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.398148,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797146500",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.303994,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797146503",
+      "pair": "TCS-INFY",
+      "z_score": 2.435874135402659,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.30717,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147159",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.35466000000000003,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147216",
+      "pair": "NVDA-AMD",
+      "z_score": -2.1043628358840327,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.396786,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147239",
+      "pair": "HDFCBANK-ICICIBANK",
+      "z_score": -0.6033270786689606,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.33985200000000004,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147259",
+      "pair": "TCS-INFY",
+      "z_score": 2.435874135402659,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.334752,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147276",
+      "pair": "SUNPHARMA-DRREDDY",
+      "z_score": -1.9530285367677205,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "A merger or acquisition can change the pair thesis; assess transaction terms and affected constituents. Market bars are stale or their age could not be verified; do not treat this signal as current.",
+        "is_fallback": true,
+        "latency_ms": 0.342416,
+        "decision_status": "REVIEW",
+        "decision_source": "DATA_QUALITY",
+        "review_required": true,
+        "matched_rule": "STALE_MARKET_DATA",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147665",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. (Note: latest exchange bar is >15m old / market closed.)",
+        "is_fallback": true,
+        "latency_ms": 0.454723,
+        "decision_status": "REVIEW",
+        "decision_source": "DETERMINISTIC",
+        "review_required": true,
+        "matched_rule": "AMBIGUOUS_OR_UNCLASSIFIED_HEADLINE",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147712",
+      "pair": "NVDA-AMD",
+      "z_score": -2.1043628358840327,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. (Note: latest exchange bar is >15m old / market closed.)",
+        "is_fallback": true,
+        "latency_ms": 0.408326,
+        "decision_status": "REVIEW",
+        "decision_source": "DETERMINISTIC",
+        "review_required": true,
+        "matched_rule": "AMBIGUOUS_OR_UNCLASSIFIED_HEADLINE",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797147730",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. (Note: latest exchange bar is >15m old / market closed.)",
+        "is_fallback": true,
+        "latency_ms": 0.51167,
+        "decision_status": "REVIEW",
+        "decision_source": "DETERMINISTIC",
+        "review_required": true,
+        "matched_rule": "AMBIGUOUS_OR_UNCLASSIFIED_HEADLINE",
+        "raw_model_output": null
+      },
+      "skipped_duplicate": false
+    },
+    {
+      "timestamp": "1797148739",
+      "pair": "PEP-KO",
+      "z_score": -0.5920365045276454,
+      "steps_executed": 4,
+      "verdict": {
+        "veto": true,
+        "catalyst_type": "REVIEW",
+        "reason": "At least one pair-related headline is ambiguous or lacks enough context; manual review is required. (Note: latest exchange bar is >15m old / market closed.)",
+        "is_fallback": true,
+        "latency_ms": 0.240013,
+        "decision_status": "REVIEW",
+        "decision_source": "DETERMINISTIC",
+        "review_required": true,
+        "matched_rule": "AMBIGUOUS_OR_UNCLASSIFIED_HEADLINE",
         "raw_model_output": null
       },
       "skipped_duplicate": false

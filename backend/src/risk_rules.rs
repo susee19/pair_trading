@@ -156,7 +156,6 @@ fn structural(text: &str) -> Option<(&'static str, &'static str)> {
         text,
         &["suspends", "suspended", "suspension", "cuts", "slashes"],
     ) && text.contains("dividend")
-        && any(text, &["suspends", "suspended", "suspension"])
     {
         return Some((
             "DIVIDEND_SUSPENSION",
@@ -269,6 +268,27 @@ fn noise(text: &str) -> Option<(&'static str, &'static str)> {
             "routine commentary",
             "routine dividend update",
             "routine earnings call",
+            "dividend stock",
+            "pays each year",
+            "in dividends",
+            "raised its dividend",
+            "stock to buy",
+            "stock forecasts",
+            "prediction:",
+            "worth this much",
+            "what's going on with",
+            "why is ",
+            "stock rising",
+            "stock gaining",
+            "shares rise",
+            "rallies ",
+            "outperforms competitors",
+            "golden cross",
+            "stock price and data",
+            "invested $",
+            "retiree who bought",
+            "ai chip stock",
+            "consumer staples picks",
         ],
     ) {
         return Some((
@@ -293,6 +313,23 @@ pub fn classify_headline(pair_id: &str, headline: &str) -> Option<RuleMatch> {
         }
     }
     let text = headline.to_lowercase();
+    if any(
+        &text,
+        &[
+            "avoids bankruptcy",
+            "avoid bankruptcy",
+            "denies merger",
+            "denies acquisition",
+            "no plans to merge",
+            "not considering bankruptcy",
+        ],
+    ) {
+        return Some(RuleMatch {
+            decision: RuleDecision::Review,
+            rule_id: "NEGATED_OR_RUMOR_REVIEW",
+            reason: "Headline negates or disputes a material corporate event; verify context.".into(),
+        });
+    }
     if let Some((rule_id, reason)) = structural(&text) {
         let decision = if rule_id.ends_with("_REVIEW") {
             RuleDecision::Review

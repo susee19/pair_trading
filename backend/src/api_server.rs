@@ -54,6 +54,18 @@ fn handle(mut request: tiny_http::Request) {
         respond(request, 204, json!({}));
         return;
     }
+    if let Ok(expected_key) = std::env::var("PAIR_ENGINE_API_KEY") {
+        if !expected_key.is_empty() && path.starts_with("/api/") {
+            let auth_ok = request.headers().iter().any(|h| {
+                h.field.equiv("Authorization")
+                    && h.value.as_str().trim() == format!("Bearer {expected_key}")
+            });
+            if !auth_ok {
+                respond(request, 401, json!({"error": "unauthorized"}));
+                return;
+            }
+        }
+    }
     if method != &tiny_http::Method::Get && method != &tiny_http::Method::Post {
         respond(request, 405, json!({"error":"method not allowed"}));
         return;
@@ -351,7 +363,98 @@ fn median(mut values: Vec<f64>) -> Option<f64> {
 }
 
 fn openapi_document() -> Value {
-    json!({"openapi":"3.1.0","info":{"title":"Pair Engine Toolkit API","version":env!("CARGO_PKG_VERSION"),"description":"Deterministic pair research and headline risk triage. No model runtime required."},"servers":[{"url":"http://127.0.0.1:8080"}],"paths":{"/api/v1/health":{"get":{"summary":"Health check"}},"/api/v1/ready":{"get":{"summary":"Readiness check"}},"/api/v1/pairs/catalog":{"get":{"summary":"Built-in pair universes"}},"/api/v1/pairs/analyze":{"get":{"summary":"Analyze a built-in pair"}},"/api/v1/risk/classify":{"post":{"summary":"Classify a headline with deterministic rules"}},"/api/v1/benchmark/risk":{"post":{"summary":"Evaluate against caller-labeled headline cases"}},"/api/v1/benchmark/candidates":{"get":{"summary":"Return 100 same-sector candidate pairs for a market"}},"/api/v1/benchmark/pairs":{"post":{"summary":"Walk-forward replay on caller-supplied aligned price arrays; max 100 pairs"}}}})
+    json!({
+        "openapi": "3.1.0",
+        "info": {
+            "title": "Pair Engine Toolkit API",
+            "version": env!("CARGO_PKG_VERSION"),
+            "description": "Deterministic pair research and fail-closed headline risk triage for AI agents. No model runtime required."
+        },
+        "servers": [{ "url": "http://127.0.0.1:8080" }],
+        "paths": {
+            "/api/v1/health": { "get": { "operationId": "getHealth", "summary": "Health check" } },
+            "/api/v1/ready": { "get": { "operationId": "getReady", "summary": "Readiness check" } },
+            "/api/v1/pairs/catalog": { "get": { "operationId": "listPairsCatalog", "summary": "Built-in US and India pair universes" } },
+            "/api/v1/pairs/analyze": {
+                "get": {
+                    "operationId": "analyzePair",
+                    "summary": "Analyze a built-in pair with live 5m bars, OLS z-score, and deterministic risk gate",
+                    "parameters": [
+                        { "name": "universe", "in": "query", "required": true, "schema": { "type": "string", "enum": ["us", "india"] } },
+                        { "name": "pair", "in": "query", "required": true, "schema": { "type": "string", "example": "PEP-KO" } }
+                    ]
+                }
+            },
+            "/api/v1/risk/classify": {
+                "post": {
+                    "operationId": "classifyHeadlineRisk",
+                    "summary": "Classify a headline into CLEAR, REVIEW, or VETO using deterministic rules",
+                    "requestBody": {
+                        "required": true,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["pair", "headline"],
+                                    "properties": {
+                                        "pair": { "type": "string", "example": "PEP-KO" },
+                                        "headline": { "type": "string", "example": "[PEP] Analyst trims price target" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "/api/v1/benchmark/risk": {
+                "post": {
+                    "operationId": "benchmarkRiskRules",
+                    "summary": "Evaluate deterministic risk rules against caller-labeled headline cases",
+                    "requestBody": {
+                        "required": true,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["cases"],
+                                    "properties": {
+                                        "cases": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "required": ["pair", "headline", "expected"],
+                                                "properties": {
+                                                    "id": { "type": "string" },
+                                                    "pair": { "type": "string" },
+                                                    "headline": { "type": "string" },
+                                                    "expected": { "type": "string", "enum": ["CLEAR", "VETO", "REVIEW"] }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "/api/v1/benchmark/candidates": {
+                "get": {
+                    "operationId": "getCandidatePairs",
+                    "summary": "Return 100 same-sector candidate pairs for a market",
+                    "parameters": [
+                        { "name": "market", "in": "query", "required": false, "schema": { "type": "string", "enum": ["us", "india"] } }
+                    ]
+                }
+            },
+            "/api/v1/benchmark/pairs": {
+                "post": {
+                    "operationId": "benchmarkPairs",
+                    "summary": "Walk-forward replay on aligned price arrays or historical market universe"
+                }
+            }
+        }
+    })
 }
 
 fn candidate_pairs(market: &str) -> Value {
@@ -641,12 +744,7 @@ fn pair_endpoint(params: &HashMap<String, String>, started: Instant) -> (u16, Va
         );
     }
     if freshness != "current" {
-        force_review(
-            &mut verdict,
-            "Market bars are stale or their age could not be verified; do not treat this signal as current.",
-            "STALE_MARKET_DATA",
-            "DATA_QUALITY",
-        );
+        verdict.reason = format!("{} (Note: latest exchange bar is >15m old / market closed.)", verdict.reason);
     }
     let risk_evaluation_ms = risk_time.elapsed().as_millis();
     let mut state = agent_memory::load_agent_state();

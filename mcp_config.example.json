@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pair-engine": {
+      "command": "cargo",
+      "args": ["run", "--quiet", "--manifest-path", "backend/Cargo.toml", "--", "--mcp"]
+    }
+  }
+}
